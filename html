@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نموذج تأهيل الشركاء | B2B Pharma Distribution</title>
+    <!-- Tailwind CSS for Professional Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font: Cairo for professional Arabic typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .step-container {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .step-container.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .radio-card {
+            transition: all 0.2s;
+        }
+        .radio-card:hover {
+            border-color: #2563EB;
+            background-color: #EFF6FF;
+        }
+        .radio-card input:checked + div {
+            background-color: #2563EB;
+            color: white;
+            border-color: #2563EB;
+        }
+        /* Hide scrollbar for clean UI */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+
+    <!-- Top Branding -->
+    <div class="mb-8 text-center">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-600 text-white mb-4 shadow-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-bold text-gray-800">طلب انضمام شركاء التوزيع</h1>
+        <p class="text-gray-500 mt-2 text-sm">للشركات والمؤسسات الصيدلانية فقط</p>
+    </div>
+
+    <!-- Main Card -->
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+        
+        <!-- Progress Bar -->
+        <div class="w-full bg-gray-200 h-1.5">
+            <div id="progress-bar" class="bg-blue-600 h-1.5 transition-all duration-300" style="width: 10%"></div>
+        </div>
+
+        <div class="p-8">
+            <form id="funnelForm" onsubmit="return false;">
+                
+                <!-- STEP 1: Company Name -->
+                <div class="step-container active" id="step-1">
+                    <label class="block text-gray-700 font-semibold mb-3 text-lg">اسم الشركة / المؤسسة</label>
+                    <input type="text" id="company" class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="أدخل الاسم الرسمي للشركة">
+                    <div class="mt-6 flex justify-end">
+                        <button onclick="nextStep(1)" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition shadow-md w-full sm:w-auto">استمرار &larr;</button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Phone -->
+                <div class="step-container" id="step-2">
+                    <label class="block text-gray-700 font-semibold mb-3 text-lg">رقم الهاتف (واتساب مفضل)</label>
+                    <input type="tel" id="phone" class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition text-left" dir="ltr" placeholder="+966 50 000 0000">
+                    <div class="mt-6 flex justify-between">
+                        <button onclick="prevStep(2)" class="text-gray-500 hover:text-gray-700 font-medium px-4">رجوع</button>
+                        <button onclick="nextStep(2)" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition shadow-md">التالي &larr;</button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: City -->
+                <div class="step-container" id="step-3">
+                    <label class="block text-gray-700 font-semibold mb-3 text-lg">المدينة / المنطقة</label>
+                    <input type="text" id="city" class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="مثال: الرياض، جدة...">
+                    <div class="mt-6 flex justify-between">
+                        <button onclick="prevStep(3)" class="text-gray-500 hover:text-gray-700 font-medium px-4">رجوع</button>
+                        <button onclick="nextStep(3)" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition shadow-md">التالي &larr;</button>
+                    </div>
+                </div>
+
+                <!-- STEP 4: Warehouse (Knockout) -->
+                <div class="step-container" id="step-4">
+                    <label class="block text-gray-800 font-bold mb-4 text-lg leading-relaxed">هل تتوفرون على مستودع مرخص وفريق مبيعات جاهز؟</label>
+                    <div class="space-y-3">
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="warehouse" value="نعم" class="peer sr-only" onchange="handleKnockout(4, 'yes')">
+                            <div class="p-4 rounded-lg border-2 border-gray-200 peer-checked:border-blue-600 peer-checked:bg-blue-50 transition hover:bg-gray-50 flex items-center">
+                                <span class="w-5 h-5 border-2 border-gray-300 rounded-full mr-3 peer-checked:bg-blue-600 peer-checked:border-blue-600 ml-3 flex-shrink-0"></span>
+                                <span class="text-gray-700 font-medium">نعم، لدينا مستودع وفريق</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="warehouse" value="لا" class="peer sr-only" onchange="handleKnockout(4, 'no')">
+                            <div class="p-4 rounded-lg border-2 border-gray-200 peer-checked:border-red-500 peer-checked:bg-red-50 transition hover:bg-gray-50 flex items-center">
+                                <span class="w-5 h-5 border-2 border-gray-300 rounded-full mr-3 peer-checked:bg-red-500 peer-checked:border-red-500 ml-3 flex-shrink-0"></span>
+                                <span class="text-gray-700 font-medium">لا، لا يتوفر حالياً</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="mt-6 flex justify-start">
+                        <button onclick="prevStep(4)" class="text-gray-500 hover:text-gray-700 font-medium px-4">رجوع</button>
+                    </div>
+                </div>
+
+                <!-- STEP 5: Distribution (Knockout) -->
+                <div class="step-container" id="step-5">
+                    <label class="block text-gray-800 font-bold mb-4 text-lg leading-relaxed">هل تتوفرون على وسائل توزيع (شاحنات أو سيارات)؟</label>
+                    <div class="space-y-3">
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="distribution" value="نعم" class="peer sr-only" onchange="handleKnockout(5, 'yes')">
+                            <div class="p-4 rounded-lg border-2 border-gray-200 peer-checked:border-blue-600 peer-checked:bg-blue-50 transition hover:bg-gray-50 flex items-center">
+                                <span class="w-5 h-5 border-2 border-gray-300 rounded-full mr-3 peer-checked:bg-blue-600 peer-checked:border-blue-600 ml-3 flex-shrink-0"></span>
+                                <span class="text-gray-700 font-medium">نعم، متوفرة</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="distribution" value="لا" class="peer sr-only" onchange="handleKnockout(5, 'no')">
+                            <div class="p-4 rounded-lg border-2 border-gray-200 peer-checked:border-red-500 peer-checked:bg-red-50 transition hover:bg-gray-50 flex items-center">
+                                <span class="w-5 h-5 border-2 border-gray-300 rounded-full mr-3 peer-checked:bg-red-500 peer-checked:border-red-500 ml-3 flex-shrink-0"></span>
+                                <span class="text-gray-700 font-medium">لا</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="mt-6 flex justify-start">
+                        <button onclick="prevStep(5)" class="text-gray-500 hover:text-gray-700 font-medium px-4">رجوع</button>
+                    </div>
+                </div>
+
+                <!-- STEP 6: Financial (Knockout) -->
+                <div class="step-container" id="step-6">
+                    <label class="block text-gray-800 font-bold mb-4 text-lg leading-relaxed">هل لديكم القدرة المالية للتشغيل والتوزيع؟</label>
+                    <div class="space-y-3">
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="financial" value="نعم" class="peer sr-only" onchange="handleKnockout(6, 'yes')">
+                            <div class="p-4 rounded-lg border-2 border-gray-200 peer-checked:border-blue-600 peer-checked:bg-blue-50 transition hover:bg-gray-50 flex items-center">
+                                <span class="w-5 h-5 border-2 border-gray-300 rounded-full mr-3 peer-checked:bg-blue-600 peer-checked:border-blue-600 ml-3 flex-shrink-0"></span>
+                                <span class="text-gray-700 font-medium">نعم، لدينا القدرة المالية</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="financial" value="لا" class="peer sr-only" onchange="handleKnockout(6, 'no')">
+                            <div class="p-4 rounded-lg border-2 border-gray-200 peer-checked:border-red-500 peer-checked:bg-red-50 transition hover:bg-gray-50 flex items-center">
+                                <span class="w-5 h-5 border-2 border-gray-300 rounded-full mr-3 peer-checked:bg-red-500 peer-checked:border-red-500 ml-3 flex-shrink-0"></span>
+                                <span class="text-gray-700 font-medium">لا</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="mt-6 flex justify-start">
+                        <button onclick="prevStep(6)" class="text-gray-500 hover:text-gray-700 font-medium px-4">رجوع</button>
+                    </div>
+                </div>
+
+                <!-- LOADING STATE -->
+                <div class="step-container text-center py-10" id="step-loading">
+                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+                    <p class="text-gray-600 text-lg">جاري معالجة طلبكم...</p>
+                </div>
+
+                <!-- SUCCESS STATE (Qualified) -->
+                <div class="step-container text-center py-4" id="step-success">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-2">تم استلام طلبكم بنجاح</h2>
+                    <p class="text-gray-600 mb-6">شكراً لاهتمامكم. بياناتكم مستوفية للشروط الأولية. سيتواصل معكم فريقنا المختص قريباً لمناقشة تفاصيل الشراكة.</p>
+                    <div class="p-4 bg-gray-50 rounded-lg border border-gray-200 text-sm text-gray-500">
+                        يمكنكم إغلاق هذه الصفحة الآن.
+                    </div>
+                </div>
+
+                <!-- REJECTED STATE -->
+                <div class="step-container text-center py-4" id="step-rejected">
+                    <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-bold text-gray-800 mb-2">شكراً لاهتمامكم</h2>
+                    <p class="text-gray-600 mb-6">للأسف، هذا العرض مخصص حالياً فقط للشركات التي تستوفي جميع الشروط اللوجستية والمالية المحددة.</p>
+                    <button onclick="location.reload()" class="text-blue-600 hover:underline text-sm">العودة للرئيسية</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-8 text-center text-gray-400 text-xs">
+        &copy; 2026 Secured B2B Gateway. All rights reserved.
+    </div>
+
+    <script>
+        // ==========================================
+        // CONFIGURATION
+        // ==========================================
+        const SCRIPT_URL = "YOUR_WEB_APP_URL_HERE"; // <--- PASTE YOUR APPS SCRIPT URL HERE
+        // ==========================================
+
+        let formData = {
+            company: "",
+            phone: "",
+            city: "",
+            warehouse: "",
+            distribution: "",
+            financial: "",
+            status: "Pending"
+        };
+
+        function showStep(stepId) {
+            document.querySelectorAll('.step-container').forEach(el => el.classList.remove('active'));
+            document.getElementById(`step-${stepId}`).classList.add('active');
+            
+            // Update Progress Bar
+            let progress = 0;
+            if(stepId === 1) progress = 10;
+            if(stepId === 2) progress = 30;
+            if(stepId === 3) progress = 50;
+            if(stepId === 4) progress = 65;
+            if(stepId === 5) progress = 80;
+            if(stepId === 6) progress = 95;
+            if(stepId === 'success' || stepId === 'rejected') progress = 100;
+            
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+        }
+
+        function nextStep(current) {
+            // Validation
+            if (current === 1) {
+                const val = document.getElementById('company').value.trim();
+                if (!val) return alert("المرجو إدخال اسم الشركة");
+                formData.company = val;
+                showStep(2);
+            } else if (current === 2) {
+                const val = document.getElementById('phone').value.trim();
+                if (!val || val.length < 8) return alert("المرجو إدخال رقم هاتف صحيح");
+                formData.phone = val;
+                showStep(3);
+            } else if (current === 3) {
+                const val = document.getElementById('city').value.trim();
+                if (!val) return alert("المرجو إدخال المدينة");
+                formData.city = val;
+                showStep(4);
+            }
+        }
+
+        function prevStep(current) {
+            showStep(current - 1);
+        }
+
+        function handleKnockout(step, answer) {
+            // Slight delay for UI feedback
+            setTimeout(() => {
+                if (step === 4) {
+                    formData.warehouse = answer === 'yes' ? 'نعم' : 'لا';
+                    if (answer === 'no') return rejectUser();
+                    showStep(5);
+                } else if (step === 5) {
+                    formData.distribution = answer === 'yes' ? 'نعم' : 'لا';
+                    if (answer === 'no') return rejectUser();
+                    showStep(6);
+                } else if (step === 6) {
+                    formData.financial = answer === 'yes' ? 'نعم' : 'لا';
+                    if (answer === 'no') return rejectUser();
+                    
+                    // IF WE REACH HERE, USER IS FULLY QUALIFIED
+                    qualifyUser();
+                }
+            }, 300);
+        }
+
+        function rejectUser() {
+            formData.status = "Rejected";
+            submitData(false); // Submit but show rejection screen
+        }
+
+        function qualifyUser() {
+            formData.status = "Qualified";
+            submitData(true); // Submit and show success screen
+        }
+
+        function submitData(isQualified) {
+            showStep('loading');
+
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors', // Critical for HTML forms posting to Apps Script without redirect issues
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(() => {
+                // Since mode is no-cors, we assume success if no network error
+                if (isQualified) {
+                    showStep('success');
+                } else {
+                    showStep('rejected');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert("حدث خطأ في الاتصال. المرجو المحاولة لاحقاً.");
+                location.reload();
+            });
+        }
+    </script>
+</body>
+</html>
