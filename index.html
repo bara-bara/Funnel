@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>نموذج تأهيل الشركاء | B2B Pharma Distribution</title>
-    <!-- Tailwind CSS for Professional Styling -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font: Cairo for professional Arabic typography -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         body {
@@ -41,14 +39,13 @@
             width: 8px;
         }
         ::-webkit-scrollbar-thumb {
-            background: #cbd5e1; 
+            background: #cbd5e1;
             border-radius: 4px;
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col items-center justify-center p-4">
 
-    <!-- Top Branding -->
     <div class="mb-8 text-center">
         <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-600 text-white mb-4 shadow-lg">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -59,47 +56,41 @@
         <p class="text-gray-500 mt-2 text-sm">للشركات والمؤسسات الصيدلانية فقط</p>
     </div>
 
-    <!-- Main Card -->
     <div class="bg-white w-full max-w-lg rounded-2xl shadow-xl overflow-hidden border border-gray-100">
-        
-        <!-- Progress Bar -->
+       
         <div class="w-full bg-gray-200 h-1.5">
             <div id="progress-bar" class="bg-blue-600 h-1.5 transition-all duration-300" style="width: 10%"></div>
         </div>
 
         <div class="p-8">
-            <form id="funnelForm" onsubmit="return false;">
-                
-                <!-- STEP 1: Company Name -->
+            <form id="funnelForm" action="https://formspree.io/f/maqdwbrb" method="POST" onsubmit="return false;">
+               
                 <div class="step-container active" id="step-1">
                     <label class="block text-gray-700 font-semibold mb-3 text-lg">اسم الشركة / المؤسسة</label>
-                    <input type="text" id="company" class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="أدخل الاسم الرسمي للشركة">
+                    <input type="text" id="company" name="company" class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="أدخل الاسم الرسمي للشركة">
                     <div class="mt-6 flex justify-end">
                         <button onclick="nextStep(1)" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition shadow-md w-full sm:w-auto">استمرار &larr;</button>
                     </div>
                 </div>
 
-                <!-- STEP 2: Phone -->
                 <div class="step-container" id="step-2">
                     <label class="block text-gray-700 font-semibold mb-3 text-lg">رقم الهاتف (واتساب مفضل)</label>
-                    <input type="tel" id="phone" class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition text-left" dir="ltr" placeholder="+966 50 000 0000">
+                    <input type="tel" id="phone" name="phone" class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition text-left" dir="ltr" placeholder="+966 50 000 0000">
                     <div class="mt-6 flex justify-between">
                         <button onclick="prevStep(2)" class="text-gray-500 hover:text-gray-700 font-medium px-4">رجوع</button>
                         <button onclick="nextStep(2)" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition shadow-md">التالي &larr;</button>
                     </div>
                 </div>
 
-                <!-- STEP 3: City -->
                 <div class="step-container" id="step-3">
                     <label class="block text-gray-700 font-semibold mb-3 text-lg">المدينة / المنطقة</label>
-                    <input type="text" id="city" class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="مثال: الرياض، جدة...">
+                    <input type="text" id="city" name="city" class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="مثال: الرياض، جدة...">
                     <div class="mt-6 flex justify-between">
                         <button onclick="prevStep(3)" class="text-gray-500 hover:text-gray-700 font-medium px-4">رجوع</button>
                         <button onclick="nextStep(3)" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition shadow-md">التالي &larr;</button>
                     </div>
                 </div>
 
-                <!-- STEP 4: Warehouse (Knockout) -->
                 <div class="step-container" id="step-4">
                     <label class="block text-gray-800 font-bold mb-4 text-lg leading-relaxed">هل تتوفرون على مستودع مرخص وفريق مبيعات جاهز؟</label>
                     <div class="space-y-3">
@@ -123,7 +114,6 @@
                     </div>
                 </div>
 
-                <!-- STEP 5: Distribution (Knockout) -->
                 <div class="step-container" id="step-5">
                     <label class="block text-gray-800 font-bold mb-4 text-lg leading-relaxed">هل تتوفرون على وسائل توزيع (شاحنات أو سيارات)؟</label>
                     <div class="space-y-3">
@@ -147,7 +137,6 @@
                     </div>
                 </div>
 
-                <!-- STEP 6: Financial (Knockout) -->
                 <div class="step-container" id="step-6">
                     <label class="block text-gray-800 font-bold mb-4 text-lg leading-relaxed">هل لديكم القدرة المالية للتشغيل والتوزيع؟</label>
                     <div class="space-y-3">
@@ -171,13 +160,11 @@
                     </div>
                 </div>
 
-                <!-- LOADING STATE -->
                 <div class="step-container text-center py-10" id="step-loading">
                     <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
                     <p class="text-gray-600 text-lg">جاري معالجة طلبكم...</p>
                 </div>
 
-                <!-- SUCCESS STATE (Qualified) -->
                 <div class="step-container text-center py-4" id="step-success">
                     <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
                         <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -187,11 +174,10 @@
                     <h2 class="text-2xl font-bold text-gray-800 mb-2">تم استلام طلبكم بنجاح</h2>
                     <p class="text-gray-600 mb-6">شكراً لاهتمامكم. بياناتكم مستوفية للشروط الأولية. سيتواصل معكم فريقنا المختص قريباً لمناقشة تفاصيل الشراكة.</p>
                     <div class="p-4 bg-gray-50 rounded-lg border border-gray-200 text-sm text-gray-500">
-                        يمكنكم إغلاق هذه الصفحة الآن.
+                        تم تسجيل الرد بنجاح في النظام.
                     </div>
                 </div>
 
-                <!-- REJECTED STATE -->
                 <div class="step-container text-center py-4" id="step-rejected">
                     <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
                         <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -207,7 +193,6 @@
         </div>
     </div>
 
-    <!-- Footer -->
     <div class="mt-8 text-center text-gray-400 text-xs">
         &copy; 2026 Secured B2B Gateway. All rights reserved.
     </div>
@@ -216,7 +201,8 @@
         // ==========================================
         // CONFIGURATION
         // ==========================================
-        const SCRIPT_URL = "YOUR_WEB_APP_URL_HERE"; // <--- PASTE YOUR APPS SCRIPT URL HERE
+        // تم تحديث الرابط ليعمل مع Formspree الخاص بك
+        const SCRIPT_URL = "https://formspree.io/f/maqdwbrb";
         // ==========================================
 
         let formData = {
@@ -232,7 +218,7 @@
         function showStep(stepId) {
             document.querySelectorAll('.step-container').forEach(el => el.classList.remove('active'));
             document.getElementById(`step-${stepId}`).classList.add('active');
-            
+           
             // Update Progress Bar
             let progress = 0;
             if(stepId === 1) progress = 10;
@@ -242,7 +228,7 @@
             if(stepId === 5) progress = 80;
             if(stepId === 6) progress = 95;
             if(stepId === 'success' || stepId === 'rejected') progress = 100;
-            
+           
             document.getElementById('progress-bar').style.width = `${progress}%`;
         }
 
@@ -284,7 +270,7 @@
                 } else if (step === 6) {
                     formData.financial = answer === 'yes' ? 'نعم' : 'لا';
                     if (answer === 'no') return rejectUser();
-                    
+                   
                     // IF WE REACH HERE, USER IS FULLY QUALIFIED
                     qualifyUser();
                 }
@@ -306,23 +292,35 @@
 
             fetch(SCRIPT_URL, {
                 method: 'POST',
-                mode: 'no-cors', // Critical for HTML forms posting to Apps Script without redirect issues
                 headers: {
                     'Content-Type': 'application/json',
+                    'Accept': 'application/json' // مهم جداً: يخبر Formspree بإرجاع JSON بدلاً من إعادة توجيه الصفحة
                 },
                 body: JSON.stringify(formData)
             })
-            .then(() => {
-                // Since mode is no-cors, we assume success if no network error
-                if (isQualified) {
-                    showStep('success');
+            .then(response => {
+                if (response.ok) {
+                    // إذا كان الرد ناجحاً من السيرفر
+                    if (isQualified) {
+                        showStep('success');
+                    } else {
+                        showStep('rejected');
+                    }
                 } else {
-                    showStep('rejected');
+                    // إذا كان هناك خطأ في السيرفر
+                    response.json().then(data => {
+                        if (Object.hasOwn(data, 'errors')) {
+                            alert(data["errors"].map(error => error["message"]).join(", "));
+                        } else {
+                            alert("حدث خطأ غير متوقع في الإرسال");
+                        }
+                    });
+                    location.reload();
                 }
             })
             .catch(error => {
                 console.error('Error:', error);
-                alert("حدث خطأ في الاتصال. المرجو المحاولة لاحقاً.");
+                alert("حدث خطأ في الاتصال. المرجو التأكد من الانترنت والمحاولة لاحقاً.");
                 location.reload();
             });
         }
